@@ -112,3 +112,9 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Shorts 렌더 산출물 (용량 큼, 스크립트로 재생성)
+shorts/*.mp4
+shorts/_pipeline/__pycache__/
+shorts/_pipeline/tts/
+shorts/_pipeline/bgm/

@@ -1,0 +1,434 @@
+{
+  "brand": {
+    "name": "삼호건축기와",
+    "en": "SAMHO ROOF TILE",
+    "tagline_1": "한 장의 기와에",
+    "tagline_2": "백 년의 지붕을 올립니다",
+    "phone": "010-5276-3628",
+    "cta_pill": "24시간 무료 견적 · 전국 시공",
+    "cta_sub": "자세한 시공일지는 프로필 · 고정댓글 확인",
+    "anchor": "삼호건축기와  |  40년 장인 전국 시공  |  010-5276-3628"
+  },
+  "voice": {
+    "primary": "ko-KR-InJoonNeural",
+    "fallback": "ko-KR-HyunsuMultilingualNeural",
+    "rate": "+6%",
+    "pitch": "-2Hz"
+  },
+  "episodes": [
+    {
+      "id": "01",
+      "slug": "shrine-roof-repair-2025",
+      "filename": "01_묘역_전통건축_보수.mp4",
+      "eyebrow": "EP.01 · 묘역 전통건축 보수",
+      "title_line1": "아파트 숲 옆 묘역,",
+      "title_line2": "전통 지붕을 새로 잇다",
+      "title_accent": "새로 잇다",
+      "meta": "한식기와 지붕 전면 보수 · 2025.04 ~ 05",
+      "bgm_style": "serene",
+      "thumb_img": "5f738497fae3",
+      "thumb_hook": "한 달 반의\n전통 지붕 보수",
+      "outro_bg": "5f738497fae3",
+      "outro_narration": "전통 기와 보수, 40년 장인 삼호건축기와에 문의하세요.",
+      "scenes": [
+        {
+          "img": "0b45e7a50421",
+          "badge": "01 · 기존 기와 철거",
+          "motion": "zoom_in",
+          "narration": "고층 아파트가 내려다보는 묘역 안, 낡은 기와를 모두 걷어냈습니다.",
+          "caption": "고층 아파트 숲 아래 묘역,\n낡은 기와를 모두 걷어냈습니다",
+          "accent": "모두 걷어냈습니다"
+        },
+        {
+          "img": "2970b7f958fc",
+          "badge": "02 · 보토 및 구조 점검",
+          "motion": "zoom_out",
+          "narration": "이렇게 속까지 드러내야 서까래와 개판 상태를 제대로 확인할 수 있죠.",
+          "caption": "속까지 드러내야\n서까래와 개판을 제대로 점검합니다",
+          "accent": "서까래와 개판"
+        },
+        {
+          "img": "0809dde13465",
+          "badge": "03 · 크레인 기와 양중",
+          "motion": "pan_right",
+          "narration": "담장과 나무를 보양막으로 감싸고, 크레인으로 새 기와를 올립니다.",
+          "caption": "보양막으로 수목과 담장을 보호하고\n크레인으로 새 기와를 양중합니다",
+          "accent": "크레인"
+        },
+        {
+          "img": "15f408293e19",
+          "badge": "04 · 기와 줄 잡기",
+          "motion": "zoom_in",
+          "narration": "보토를 고르게 편 뒤, 처마 첫 줄을 실로 맞춰 가장 공들여 잡습니다.",
+          "caption": "첫 줄이 지붕 전체를 결정합니다\n처마부터 실로 반듯하게 맞춥니다",
+          "accent": "첫 줄"
+        },
+        {
+          "img": "5f8318def5da",
+          "badge": "05 · 비계 설치 · 연계 보수",
+          "motion": "pan_left",
+          "narration": "소나무 숲 옆 큰 건물도 비계를 촘촘히 세워 함께 지붕을 올렸습니다.",
+          "caption": "소나무 숲 옆 큰 건물까지\n안전하게 비계를 세워 함께 보수합니다",
+          "accent": "안전하게"
+        },
+        {
+          "img": "5f738497fae3",
+          "badge": "06 · 완공 전경",
+          "motion": "zoom_out",
+          "narration": "한 달 반 만에 완성된 새 지붕. 먹색 기와와 하얀 와구토가 단정히 줄을 맞췄습니다.",
+          "caption": "한 달 반 만에 되찾은 단정한 지붕선\n먹색 기와와 하얀 와구토의 조화",
+          "accent": "단정한 지붕선"
+        },
+        {
+          "img": "7f787e58b47e",
+          "badge": "07 · 비각 완공",
+          "motion": "zoom_in",
+          "narration": "잔디 언덕 사이 비각도 고운 처마 곡선으로 품격을 되찾았습니다.",
+          "caption": "잔디 언덕 위 비각까지\n살아 숨 쉬는 처마 곡선 완성",
+          "accent": "처마 곡선"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "slug": "temple-hall-roof-2024",
+      "filename": "02_사찰_법당_신축.mp4",
+      "eyebrow": "EP.02 · 사찰 법당 신축",
+      "title_line1": "불상 앞 새 법당,",
+      "title_line2": "목구조 위 기와 완성",
+      "title_accent": "기와 완성",
+      "meta": "팔작지붕 신축 · 한식기와 시공 · 2024.10",
+      "bgm_style": "serene",
+      "thumb_img": "60c1fe6bc29f",
+      "thumb_hook": "사찰 새 법당\n일주일의 지붕 기록",
+      "outro_bg": "60c1fe6bc29f",
+      "outro_narration": "사찰과 한옥 기와 시공, 삼호건축기와가 함께합니다.",
+      "scenes": [
+        {
+          "img": "48574326939f",
+          "badge": "01 · 목조 지붕틀",
+          "motion": "zoom_in",
+          "narration": "산자락 사찰 경내, 막 짜 올린 신축 법당의 목조 지붕틀입니다.",
+          "caption": "산자락 아래 신축 법당,\n막 짜 올린 목조 지붕틀",
+          "accent": "목조 지붕틀"
+        },
+        {
+          "img": "a7292601e701",
+          "badge": "02 · 처마 곡선 확인",
+          "motion": "pan_right",
+          "narration": "팔작지붕의 처마 곡선은 목구조 단계에서 정해져 눈으로 여러 번 확인합니다.",
+          "caption": "팔작지붕의 생명은 처마 곡선\n시공 전 꼼꼼히 선을 잡습니다",
+          "accent": "처마 곡선"
+        },
+        {
+          "img": "3436eee0cdfc",
+          "badge": "03 · 보토 · 기와 배치",
+          "motion": "zoom_out",
+          "narration": "개판 위로 흙 보토를 고르게 덮고, 검은 새 기와 묶음을 지붕 전체에 나눠 올립니다.",
+          "caption": "단열과 고정을 맡는 보토 작업 후\n새 기와를 지붕 위에 고르게 배치",
+          "accent": "보토 작업"
+        },
+        {
+          "img": "be8dc282313e",
+          "badge": "04 · 크레인 양중",
+          "motion": "pan_left",
+          "narration": "카고 크레인이 쉴 새 없이 기와를 올리면, 위에서는 암키와와 수키와가 자리를 잡습니다.",
+          "caption": "카고 크레인 양중과 동시에\n암키와·수키와가 차례로 올라갑니다",
+          "accent": "암키와·수키와"
+        },
+        {
+          "img": "d302ec5dee97",
+          "badge": "05 · 기와 잇기 진행",
+          "motion": "zoom_in",
+          "narration": "어느새 지붕 절반 이상이 깊은 먹색 기와로 차분하게 덮여 갑니다.",
+          "caption": "어느새 깊고 단단한\n먹색 기와로 덮여가는 법당 지붕",
+          "accent": "먹색 기와"
+        },
+        {
+          "img": "60c1fe6bc29f",
+          "badge": "06 · 불상 앞 새 법당",
+          "motion": "zoom_out",
+          "narration": "불상 앞에 웅장하게 선 새 법당. 수십 년을 버틸 지붕을 끝까지 책임지고 마감합니다.",
+          "caption": "불상 앞에 웅장하게 선 새 법당\n수십 년을 버틸 책임 시공",
+          "accent": "책임 시공"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "slug": "city-hanok-tiling-2024",
+      "filename": "03_도심_한옥_기와.mp4",
+      "eyebrow": "EP.03 · 도심 한옥 기와",
+      "title_line1": "빌딩 숲 사이 작은 한옥,",
+      "title_line2": "손으로 한 장씩 올린 기와",
+      "title_accent": "한 장씩",
+      "meta": "한식기와 시공 · 암키와·수키와 잇기 · 2024.08",
+      "bgm_style": "warm",
+      "thumb_img": "bcd7d7099507",
+      "thumb_hook": "빌딩 숲 사이\n손으로 올린 한옥 기와",
+      "outro_bg": "bcd7d7099507",
+      "outro_narration": "도심 한옥 기와 시공도 삼호건축기와에 맡겨주세요.",
+      "scenes": [
+        {
+          "img": "121d21eca7eb",
+          "badge": "01 · 도심 현장 보양",
+          "motion": "zoom_in",
+          "narration": "빌딩으로 둘러싸인 도심 한가운데, 가림막 안 작은 한옥의 기와 공사입니다.",
+          "caption": "빌딩 숲 한가운데 숨은 한옥,\n가림막 안에서 기와 공사가 시작됩니다",
+          "accent": "빌딩 숲"
+        },
+        {
+          "img": "b9b43c9bfa90",
+          "badge": "02 · 기와 자재 검수",
+          "motion": "zoom_out",
+          "narration": "큰 장비가 못 들어와 자재를 직접 옮기며, 금 간 기와가 없는지 한 장씩 검수합니다.",
+          "caption": "누수를 막는 첫걸음,\n포장을 풀며 기와를 한 장씩 검수합니다",
+          "accent": "한 장씩 검수"
+        },
+        {
+          "img": "eb2520273081",
+          "badge": "03 · 암키와·수키와 잇기",
+          "motion": "pan_right",
+          "narration": "넓은 암키와를 먼저 깔고, 그 이음매를 둥근 수키와로 덮어 물길을 잡습니다.",
+          "caption": "넓은 암키와 위 이음매를\n둥근 수키와로 빈틈없이 덮습니다",
+          "accent": "암키와·수키와"
+        },
+        {
+          "img": "bcd7d7099507",
+          "badge": "04 · 한여름 지붕 위 시공",
+          "motion": "zoom_in",
+          "narration": "한여름 땡볕 아래 지붕 위는 불판 같지만, 실을 띄워 한 줄씩 반듯하게 올립니다.",
+          "caption": "한여름 땡볕 아래에서도\n실을 띄워 한 줄씩 반듯하게",
+          "accent": "한 줄씩"
+        },
+        {
+          "img": "0b51906486c3",
+          "badge": "05 · 홍두깨흙 고정",
+          "motion": "pan_left",
+          "narration": "수키와 아래에 흙 반죽을 넉넉히 채워야 세월이 지나도 흔들리지 않습니다.",
+          "caption": "수키와 아래 홍두깨흙을 채워\n비바람에도 단단히 고정합니다",
+          "accent": "홍두깨흙"
+        },
+        {
+          "img": "a4e27b0f25f8",
+          "badge": "06 · 장인의 호흡",
+          "motion": "zoom_out",
+          "narration": "도심 빌딩을 마주 보며 장인들이 호흡을 맞춰 기와를 이어 나갑니다.",
+          "caption": "도심 빌딩 사이로 완성되는\n전통 한옥 지붕의 곡선",
+          "accent": "전통 한옥"
+        },
+        {
+          "img": "93f6116f1a45",
+          "badge": "07 · 고무망치 디테일",
+          "motion": "zoom_in",
+          "narration": "고무망치 한 번, 눈 한 번. 깨지지 않게 살살 두드려 맞물리는 손끝의 감각입니다.",
+          "caption": "고무망치 한 번, 눈 한 번\n40년 손끝 감각으로 맞물립니다",
+          "accent": "40년 손끝 감각"
+        },
+        {
+          "img": "8f32acdcd124",
+          "badge": "08 · 마루선 완성",
+          "motion": "zoom_out",
+          "narration": "반듯하게 이어진 수키와와 마루선, 작은 한옥도 단정한 품격을 갖췄습니다.",
+          "caption": "반듯하게 살아난 용마루선,\n도심 속 한옥 지붕 완성",
+          "accent": "용마루선"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "slug": "hanok-complex-aerial",
+      "filename": "04_대형_한옥_단지_드론.mp4",
+      "eyebrow": "EP.04 · 대형 한옥 단지",
+      "title_line1": "드론으로 내려다본",
+      "title_line2": "대형 ㅁ자 한옥 단지",
+      "title_accent": "대형 ㅁ자",
+      "meta": "대형 한옥 지붕 · 드론 항공 시공기록",
+      "bgm_style": "grand",
+      "thumb_img": "119c21c9af79",
+      "thumb_hook": "드론으로 본\n대형 ㅁ자 한옥 단지",
+      "outro_bg": "fd05adc70232",
+      "outro_narration": "대형 한옥 지붕 공사, 삼호건축기와에 상담하세요.",
+      "scenes": [
+        {
+          "img": "119c21c9af79",
+          "badge": "01 · 수직 드론 전경",
+          "motion": "zoom_out",
+          "narration": "하늘에서 수직으로 내려다본 거대한 미음자 한옥 단지입니다.",
+          "caption": "하늘에서 수직으로 내려다본\n대규모 ㅁ자 한옥 단지",
+          "accent": "ㅁ자 한옥 단지"
+        },
+        {
+          "img": "0978126db066",
+          "badge": "02 · 꺾임부·추녀 맞춤",
+          "motion": "zoom_in",
+          "narration": "지붕과 지붕이 만나는 모서리는 빗물이 모여 기와 맞춤이 특히 까다롭습니다.",
+          "caption": "빗물이 모이는 지붕 꺾임부,\n정교한 추녀 기와 맞춤이 핵심입니다",
+          "accent": "추녀 기와 맞춤"
+        },
+        {
+          "img": "b0e458e50bf1",
+          "badge": "03 · 기와 잇기 진행",
+          "motion": "pan_right",
+          "narration": "파란 보양막 위로 기와가 한 줄씩 덮여 가는 모습을 하늘에서 담았습니다.",
+          "caption": "보양막 위로 한 줄씩 채워지는\n대형 지붕 기와 시공 현장",
+          "accent": "한 줄씩"
+        },
+        {
+          "img": "b44465352830",
+          "badge": "04 · 지붕 위 기와 배치",
+          "motion": "zoom_in",
+          "narration": "지붕 위에 점처럼 놓인 것들은 잇기를 위해 미리 나눠 올린 기와 자재들입니다.",
+          "caption": "하늘에서 보면 예술 같은 패턴,\n시공을 위해 올려둔 기와 자재",
+          "accent": "기와 자재"
+        },
+        {
+          "img": "9933a0b7d72c",
+          "badge": "05 · 구역별 동시 시공",
+          "motion": "pan_left",
+          "narration": "넓은 지붕은 구역을 나눠 동시에 작업해 품질과 공기를 모두 잡습니다.",
+          "caption": "넓은 지붕은 구역을 나눠 동시 시공\n품질과 일정 모두 놓치지 않습니다",
+          "accent": "동시 시공"
+        },
+        {
+          "img": "71ea7786b87d",
+          "badge": "06 · 동별 순차 공정",
+          "motion": "zoom_out",
+          "narration": "목재 지붕틀이 드러난 날개채부터 완성된 본채까지, 공정 순서대로 이어집니다.",
+          "caption": "목조 지붕틀에서 기와 마감까지\n동별 순서대로 완성해 갑니다",
+          "accent": "순서대로 완성"
+        },
+        {
+          "img": "186109e04890",
+          "badge": "07 · 날개채 마감",
+          "motion": "pan_right",
+          "narration": "한 채씩 짙은 기와가 올라갈 때마다 단지의 웅장한 윤곽이 드러납니다.",
+          "caption": "날개채까지 이어진 먹색 기와,\n웅장해지는 한옥 단지의 윤곽",
+          "accent": "먹색 기와"
+        },
+        {
+          "img": "a58425521a25",
+          "badge": "08 · 단지 전체 기와 완성",
+          "motion": "zoom_in",
+          "narration": "드디어 미음자 단지 전체가 깊은 먹색 한식기와로 덮였습니다.",
+          "caption": "ㅁ자 단지 전체를 감싼\n깊고 단정한 한식기와 지붕",
+          "accent": "한식기와 지붕"
+        },
+        {
+          "img": "fd05adc70232",
+          "badge": "09 · 산자락 속 완공",
+          "motion": "zoom_out",
+          "narration": "산자락 풍경과 어우러진 대형 한옥 단지, 압도적인 스케일의 지붕입니다.",
+          "caption": "산자락 속에 완성된 대형 한옥 단지\n전국 어디든 직접 시공합니다",
+          "accent": "대형 한옥 단지"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "wooden-hanok-complete-2025",
+      "filename": "05_목조_한옥_완공.mp4",
+      "eyebrow": "EP.05 · 목조 한옥 완공",
+      "title_line1": "파란 하늘 아래 완공,",
+      "title_line2": "원목 한옥의 새 지붕",
+      "title_accent": "새 지붕",
+      "meta": "한식기와 지붕 완공 · 2025.06",
+      "bgm_style": "warm",
+      "thumb_img": "204f2d47ef2a",
+      "thumb_hook": "파란 하늘 아래\n원목 한옥 새 지붕",
+      "outro_bg": "204f2d47ef2a",
+      "outro_narration": "백 년을 가는 한옥 지붕, 삼호건축기와가 짓습니다.",
+      "scenes": [
+        {
+          "img": "204f2d47ef2a",
+          "badge": "01 · 완공 전경",
+          "motion": "zoom_out",
+          "narration": "초여름 맑은 하늘 아래, 지붕 공사를 마친 신축 목조 한옥입니다.",
+          "caption": "파란 하늘과 산 능선 아래,\n지붕을 완성한 신축 원목 한옥",
+          "accent": "원목 한옥"
+        },
+        {
+          "img": "204f2d47ef2a",
+          "badge": "02 · 원목과 기와의 조화",
+          "motion": "custom_crop",
+          "crop_start": [0.10, 0.44, 0.72, 0.90],
+          "crop_end": [0.24, 0.42, 0.86, 0.88],
+          "narration": "따뜻한 원목 기둥 위로 길게 뻗은 먹색 기와지붕이 뒤편 산 능선과 나란히 이어집니다.",
+          "caption": "따뜻한 원목 기둥 위로 길게 뻗은\n먹색 기와와 산 능선의 조화",
+          "accent": "먹색 기와"
+        },
+        {
+          "img": "c1368e05c413",
+          "badge": "03 · 처마 아래에서",
+          "motion": "zoom_in",
+          "narration": "처마 밑에서 올려다보면 가지런히 정렬된 서까래 너머로 마주 보는 지붕이 펼쳐집니다.",
+          "caption": "처마 밑에서 올려다본 풍경,\n가지런한 서까래 너머 마주 보는 지붕",
+          "accent": "서까래"
+        },
+        {
+          "img": "c1368e05c413",
+          "badge": "04 · 한옥의 표정, 처마",
+          "motion": "custom_crop",
+          "crop_start": [0.28, 0.02, 0.98, 0.56],
+          "crop_end": [0.36, 0.00, 1.00, 0.48],
+          "narration": "비와 햇빛을 막아주는 동시에, 한옥의 품격과 표정을 완성하는 것이 바로 이 처마입니다.",
+          "caption": "비와 햇빛을 막고 품격을 완성하는\n한옥의 얼굴, 처마와 기와",
+          "accent": "처마와 기와"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "slug": "hanok-residence-aerial",
+      "filename": "06_한옥_주택_항공.mp4",
+      "eyebrow": "EP.06 · 한옥 주택 항공",
+      "title_line1": "위에서 보면 다 보입니다,",
+      "title_line2": "가을 숲속 한옥 주택",
+      "title_accent": "다 보입니다",
+      "meta": "한옥 주택 한식기와 · 드론 완공 촬영",
+      "bgm_style": "grand",
+      "thumb_img": "d6c9204eb41d",
+      "thumb_hook": "위에서 보면 다 보이는\n가을 숲속 한옥 주택",
+      "outro_bg": "da5ababcf0f7",
+      "outro_narration": "정직한 한옥 기와 시공, 삼호건축기와에 문의하세요.",
+      "scenes": [
+        {
+          "img": "d6c9204eb41d",
+          "badge": "01 · 가을 숲속 드론 전경",
+          "motion": "zoom_out",
+          "narration": "단풍이 물든 가을 숲속, 완공된 한옥 주택을 드론으로 내려다봤습니다.",
+          "caption": "단풍 물든 가을 숲속,\n하늘에서 내려다본 완공 한옥 주택",
+          "accent": "완공 한옥 주택"
+        },
+        {
+          "img": "d6c9204eb41d",
+          "badge": "02 · 기와 줄 · 추녀 곡선",
+          "motion": "custom_crop",
+          "crop_start": [0.16, 0.16, 0.80, 0.64],
+          "crop_end": [0.22, 0.20, 0.78, 0.62],
+          "narration": "지상에서는 잘 안 보이던 기와 줄 간격과 마루의 직선, 추녀의 곡선이 그대로 드러납니다.",
+          "caption": "기와 줄 간격, 마루의 직선,\n추녀의 곡선이 숨김없이 드러납니다",
+          "accent": "마루의 직선"
+        },
+        {
+          "img": "da5ababcf0f7",
+          "badge": "03 · 가장 정직한 시공 확인",
+          "motion": "pan_left",
+          "narration": "드론 촬영은 시공 품질을 확인하는 가장 정직하고 확실한 방법이기도 합니다.",
+          "caption": "하늘에서 찍은 드론 사진은\n시공 품질의 가장 정직한 증명입니다",
+          "accent": "시공 품질"
+        },
+        {
+          "img": "da5ababcf0f7",
+          "badge": "04 · 숲과 어우러진 지붕선",
+          "motion": "custom_crop",
+          "crop_start": [0.15, 0.14, 0.85, 0.72],
+          "crop_end": [0.20, 0.18, 0.80, 0.66],
+          "narration": "숲과 잔디 마당, 그리고 짙은 기와지붕이 한 폭의 그림처럼 가을을 맞았습니다.",
+          "caption": "숲과 잔디 마당, 짙은 기와지붕이\n한 폭의 그림처럼 어우러집니다",
+          "accent": "짙은 기와지붕"
+        }
+      ]
+    }
+  ]
+}
