@@ -1,50 +1,99 @@
-import React from 'react';
-import { Phone, Menu, X } from 'lucide-react';
-import { navItems } from '../constants';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
+import { Menu, Phone, X } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { navItems, PHONE, PHONE_RAW } from '../data';
+import { scrollToId } from '../hooks/useMediaQuery';
+import Logo from './Logo';
 
-interface NavbarProps {
-    isScrolled: boolean;
-    isMenuOpen: boolean;
-    setIsMenuOpen: (open: boolean) => void;
-    scrollTo: (id: string) => void;
-}
+const Navbar: React.FC = () => {
+    const { scrollY } = useScroll();
+    const [solid, setSolid] = useState(false);
+    const [hidden, setHidden] = useState(false);
+    const [open, setOpen] = useState(false);
+    const [active, setActive] = useState('');
+    const { pathname } = useLocation();
+    const navigate = useNavigate();
+    const onHome = pathname === '/';
 
-const Navbar: React.FC<NavbarProps> = ({ isScrolled, isMenuOpen, setIsMenuOpen, scrollTo }) => {
+    useMotionValueEvent(scrollY, 'change', (y) => {
+        const prev = scrollY.getPrevious() ?? 0;
+        setSolid(y > 60 || !onHome);
+        setHidden(y > prev && y > window.innerHeight * 0.8 && !open);
+    });
+    useEffect(() => setSolid(window.scrollY > 60 || !onHome), [onHome]);
+
+    // 현재 보고 있는 섹션 강조
+    useEffect(() => {
+        if (!onHome) return;
+        const io = new IntersectionObserver(
+            (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+            { rootMargin: '-45% 0px -50% 0px' },
+        );
+        navItems.forEach((n) => { const el = document.getElementById(n.id); if (el) io.observe(el); });
+        return () => io.disconnect();
+    }, [onHome]);
+
+    useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; }, [open]);
+
+    const go = (id: string) => {
+        setOpen(false);
+        if (onHome) scrollToId(id);
+        else navigate(`/#${id}`);
+    };
+
     return (
-        <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'glass py-3' : 'nav-gradient py-6'}`}>
-            <div className="container px-4 flex justify-between items-center">
-                <div
-                    className={`text-2xl font-bold serif cursor-pointer flex items-center gap-2 ${isScrolled ? 'text-[#4a3427]' : 'text-white'}`}
-                    onClick={() => scrollTo('home')}
-                >
-                    <div className="w-10 h-10 bg-[#4a3427] rounded-lg flex items-center justify-center text-white text-sm">삼호</div>
-                    <span>삼호건축기와</span>
-                </div>
-
-                <div className="hidden md:flex items-center gap-8">
-                    {navItems.map((item) => (
-                        <button
-                            key={item.id}
-                            onClick={() => scrollTo(item.id)}
-                            className={`text-lg font-medium hover:text-[#c4a484] transition-colors ${isScrolled ? 'text-[#333]' : 'text-white'}`}
-                        >
-                            {item.name}
-                        </button>
-                    ))}
-                    <a
-                        href="tel:01052763628"
-                        className={`flex items-center gap-2 px-5 py-2 rounded-full text-lg font-bold transition-all ${isScrolled ? 'bg-[#4a3427] text-white hover:bg-[#6d5141]' : 'bg-white text-[#4a3427] hover:bg-gray-100'}`}
-                    >
-                        <Phone size={20} />
-                        010-5276-3628
+        <>
+            <motion.header
+                className={`nav ${solid ? 'nav-solid' : ''} ${open ? 'nav-open' : ''}`}
+                animate={{ y: hidden ? '-110%' : '0%' }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
+                <div className="container nav-inner">
+                    <Link to="/" onClick={() => onHome && window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="삼호건축기와 홈">
+                        <Logo light={!solid || open} />
+                    </Link>
+                    <nav className="nav-links" aria-label="주요 메뉴">
+                        {navItems.map((n) => (
+                            <button key={n.id} onClick={() => go(n.id)} className={active === n.id ? 'active' : ''}>
+                                {n.name}
+                                {active === n.id && <motion.span layoutId="nav-dot" className="nav-dot" />}
+                            </button>
+                        ))}
+                    </nav>
+                    <a className="nav-call" href={`tel:${PHONE_RAW}`}>
+                        <span className="nav-call-icon"><Phone size={16} /></span>
+                        {PHONE}
                     </a>
+                    <button className="nav-burger" onClick={() => setOpen(!open)} aria-label={open ? '메뉴 닫기' : '메뉴 열기'} aria-expanded={open}>
+                        {open ? <X size={26} /> : <Menu size={26} />}
+                    </button>
                 </div>
+            </motion.header>
 
-                <button className={`md:hidden ${isScrolled ? 'text-[#333]' : 'text-white'}`} onClick={() => setIsMenuOpen(!isMenuOpen)}>
-                    {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
-                </button>
-            </div>
-        </nav>
+            <AnimatePresence>
+                {open && (
+                    <motion.div
+                        className="mnav"
+                        initial={{ clipPath: 'circle(0% at 92% 4%)' }}
+                        animate={{ clipPath: 'circle(150% at 92% 4%)' }}
+                        exit={{ clipPath: 'circle(0% at 92% 4%)' }}
+                        transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+                    >
+                        <ul>
+                            {navItems.map((n, i) => (
+                                <motion.li key={n.id} initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25 + i * 0.06, duration: 0.6 }}>
+                                    <button onClick={() => go(n.id)}><em>0{i + 1}</em>{n.name}</button>
+                                </motion.li>
+                            ))}
+                        </ul>
+                        <motion.a className="mnav-call" href={`tel:${PHONE_RAW}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
+                            <Phone size={20} /> {PHONE}
+                        </motion.a>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </>
     );
 };
 

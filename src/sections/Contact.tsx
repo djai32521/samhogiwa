@@ -1,88 +1,137 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Phone, MapPin, Calendar, MessageSquare } from 'lucide-react';
+import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Clock, Copy, MapPin, MessageSquare, Phone, Send } from 'lucide-react';
+import { PHONE, PHONE_RAW } from '../data';
+import { Magnetic, Reveal, SplitReveal } from '../components/motion';
+
+const types = ['신축 기와 시공', '누수 · 부분 보수', '지붕 개량 · 교체', '철거 · 원상복구', '기타 상담'];
+
+interface Form { name: string; phone: string; region: string; type: string; msg: string; agree: boolean }
+const empty: Form = { name: '', phone: '', region: '', type: types[0], msg: '', agree: false };
+
+const formatPhone = (v: string) => {
+    const d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return `${d.slice(0, 3)}-${d.slice(3)}`;
+    return `${d.slice(0, 3)}-${d.slice(3, d.length - 4)}-${d.slice(-4)}`;
+};
 
 const Contact: React.FC = () => {
+    const [f, setF] = useState<Form>(empty);
+    const [err, setErr] = useState<Partial<Record<keyof Form, string>>>({});
+    const [done, setDone] = useState<null | { text: string; copied: boolean; mobile: boolean }>(null);
+    const set = <K extends keyof Form>(k: K, v: Form[K]) => { setF((p) => ({ ...p, [k]: v })); setErr((e) => ({ ...e, [k]: undefined })); };
+
+    const submit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        const er: typeof err = {};
+        if (!f.name.trim()) er.name = '성함을 입력해 주세요.';
+        if (f.phone.replace(/\D/g, '').length < 9) er.phone = '연락 가능한 번호를 입력해 주세요.';
+        if (!f.region.trim()) er.region = '시공 지역을 입력해 주세요.';
+        if (!f.agree) er.agree = '개인정보 수집·이용에 동의해 주세요.';
+        setErr(er);
+        if (Object.keys(er).length) return;
+
+        const text = `[삼호건축기와 견적문의]\n성함: ${f.name}\n연락처: ${f.phone}\n지역: ${f.region}\n공사: ${f.type}\n내용: ${f.msg || '-'}`;
+        const mobile = window.matchMedia('(pointer: coarse)').matches;
+        let copied = false;
+        try { await navigator.clipboard.writeText(text); copied = true; } catch { /* 클립보드 권한 없음 */ }
+        setDone({ text, copied, mobile });
+        if (mobile) window.location.href = `sms:${PHONE_RAW}?body=${encodeURIComponent(text)}`;
+    };
+
+    const field = (k: 'name' | 'phone' | 'region', label: string, ph: string, extra?: Partial<React.InputHTMLAttributes<HTMLInputElement>>) => (
+        <label className={`fld ${err[k] ? 'bad' : ''} ${f[k] ? 'filled' : ''}`}>
+            <input value={f[k]} placeholder=" " onChange={(e) => set(k, k === 'phone' ? formatPhone(e.target.value) : e.target.value)} {...extra} />
+            <span>{label}</span>
+            <i className="fld-line" />
+            <AnimatePresence>{err[k] && <motion.em initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>{err[k]}</motion.em>}</AnimatePresence>
+            <small className="sr-only">{ph}</small>
+        </label>
+    );
+
     return (
-        <section id="contact" className="bg-[#4a3427] text-white">
-            <div className="container px-4">
-                <div className="grid lg:grid-cols-2 gap-20">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                    >
-                        <h2 className="text-4xl serif font-bold mb-8">무료 견적 상담 및 예약</h2>
-                        <p className="text-gray-400 mb-12 text-lg">
-                            24시간 언제든 친절하게 상담해 드립니다.<br />
-                            정확한 견적을 위해 현장 방문 및 상세 상담이 가능합니다.
-                        </p>
-
-                        <div className="space-y-8">
-                            <div className="flex items-start gap-6">
-                                <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-[#c4a484]">
-                                    <Phone size={28} />
-                                </div>
-                                <div>
-                                    <p className="text-gray-400 text-sm mb-1">상담 전화</p>
-                                    <a href="tel:01052763628" className="text-2xl font-bold hover:text-[#c4a484]">010-5276-3628</a>
-                                </div>
-                            </div>
-                            <div className="flex items-start gap-6">
-                                <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-[#c4a484]">
-                                    <MapPin size={28} />
-                                </div>
-                                <div>
-                                    <p className="text-gray-400 text-sm mb-1">시공 지역</p>
-                                    <p className="text-2xl font-bold">전국 어디든 시공 가능</p>
-                                </div>
-                            </div>
-                            <div className="flex items-start gap-6">
-                                <div className="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-[#c4a484]">
-                                    <Calendar size={28} />
-                                </div>
-                                <div>
-                                    <p className="text-gray-400 text-sm mb-1">운영 시간</p>
-                                    <p className="text-2xl font-bold">연중무휴 24시간 상담 가능</p>
-                                </div>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        className="bg-white rounded-3xl p-10 text-[#333]"
-                    >
-                        <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                            <MessageSquare className="text-[#c4a484]" /> 간편 견적 요청
-                        </h3>
-                        <form className="space-y-4">
-                            <div className="grid grid-cols-2 gap-4">
-                                <div className="space-y-2">
-                                    <label className="text-sm font-bold text-gray-500">성함</label>
-                                    <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#c4a484] outline-none transition-all" placeholder="장동건" />
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-sm font-bold text-gray-500">연락처</label>
-                                    <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#c4a484] outline-none transition-all" placeholder="010-0000-0000" />
-                                </div>
-                            </div>
-                            <div className="space-y-2">
-                                <label className="text-sm font-bold text-gray-500">시공 지역</label>
-                                <input type="text" className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#c4a484] outline-none transition-all" placeholder="예) 전남 화순, 경기 광주 등" />
-                            </div>
-                            <div className="space-y-2">
-                                <label className="text-sm font-bold text-gray-500">문의 내용</label>
-                                <textarea rows={4} className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#c4a484] outline-none transition-all" placeholder="기와 시공 견적 문의드립니다."></textarea>
-                            </div>
-                            <button className="w-full bg-[#4a3427] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#6d5141] transition-all">
-                                견적 문의 보내기
-                            </button>
-                        </form>
-                    </motion.div>
+        <section id="contact" className="contact section dark">
+            <div className="container contact-grid">
+                <div className="contact-info">
+                    <Reveal><span className="eyebrow eyebrow-light"><i /> CONTACT</span></Reveal>
+                    <h2 className="h2"><SplitReveal text="무료 견적," inView /><br /><SplitReveal text="지금 상담하세요" inView delay={0.2} className="gold" /></h2>
+                    <Reveal delay={0.2}><p className="lead">사진 몇 장만 보내주셔도 대략적인 상담이 가능합니다. 정확한 견적은 현장 방문 후 안내해 드립니다.</p></Reveal>
+                    <Reveal delay={0.3}>
+                        <Magnetic strength={0.15}>
+                            <a className="big-phone" href={`tel:${PHONE_RAW}`}>
+                                <span className="ring"><Phone size={26} /></span>
+                                <span><small>상담 전화 · 터치하면 바로 연결</small>{PHONE}</span>
+                            </a>
+                        </Magnetic>
+                    </Reveal>
+                    <ul className="info-list">
+                        {[
+                            { I: MapPin, k: '시공 지역', v: '전국 어디든 출장 시공' },
+                            { I: Clock, k: '상담 시간', v: '연중무휴 24시간' },
+                            { I: MessageSquare, k: '문자 상담', v: '사진 첨부 환영', href: `sms:${PHONE_RAW}` },
+                        ].map(({ I, k, v, href }, i) => (
+                            <Reveal as="li" key={k} delay={0.35 + i * 0.08}>
+                                <span className="ii"><I size={20} /></span>
+                                <span><small>{k}</small>{href ? <a href={href}>{v}</a> : v}</span>
+                            </Reveal>
+                        ))}
+                    </ul>
                 </div>
+
+                <Reveal delay={0.15} className="form-card">
+                    <AnimatePresence mode="wait">
+                        {!done ? (
+                            <motion.form key="form" onSubmit={submit} noValidate exit={{ opacity: 0, y: -20 }}>
+                                <h3>간편 견적 요청</h3>
+                                <div className="fld-row">
+                                    {field('name', '성함', '홍길동', { autoComplete: 'name' })}
+                                    {field('phone', '연락처', '010-0000-0000', { inputMode: 'tel', autoComplete: 'tel' })}
+                                </div>
+                                {field('region', '시공 지역 (예: 경기 광주)', '예) 경기 광주')}
+                                <div className="type-chips" role="radiogroup" aria-label="공사 종류">
+                                    {types.map((t) => (
+                                        <button type="button" key={t} role="radio" aria-checked={f.type === t} className={f.type === t ? 'on' : ''} onClick={() => set('type', t)}>
+                                            {f.type === t && <motion.span layoutId="type-bg" className="chip-bg" />}
+                                            <span className="chip-label">{t}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                                <label className={`fld ${f.msg ? 'filled' : ''}`}>
+                                    <textarea rows={4} value={f.msg} placeholder=" " onChange={(e) => set('msg', e.target.value)} />
+                                    <span>문의 내용 (지붕 상태, 면적, 희망 일정 등)</span>
+                                    <i className="fld-line" />
+                                </label>
+                                <label className={`agree ${err.agree ? 'bad' : ''}`}>
+                                    <input type="checkbox" checked={f.agree} onChange={(e) => set('agree', e.target.checked)} />
+                                    <span>상담을 위한 개인정보(성함·연락처·지역) 수집·이용에 동의합니다.</span>
+                                </label>
+                                <motion.button className="btn btn-gold btn-block" type="submit" whileTap={{ scale: 0.97 }}>
+                                    <Send size={18} /> 견적 문의 보내기
+                                </motion.button>
+                                <p className="form-note">모바일에서는 작성한 내용이 문자 앱으로 바로 전달됩니다.</p>
+                            </motion.form>
+                        ) : (
+                            <motion.div key="done" className="form-done" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                                <svg viewBox="0 0 80 80" className="check">
+                                    <motion.circle cx="40" cy="40" r="36" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.7 }} />
+                                    <motion.path d="M24 41 L35 52 L57 29" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: 0.6 }} />
+                                </svg>
+                                <h3>{done.mobile ? '문자 앱을 열었습니다' : '문의 내용이 준비되었습니다'}</h3>
+                                <p>{done.mobile
+                                    ? '문자 앱에서 전송 버튼만 누르시면 접수됩니다. 앱이 열리지 않았다면 아래 내용을 복사해 보내주세요.'
+                                    : <>{done.copied ? '문의 내용이 클립보드에 복사되었습니다. ' : ''}아래 내용을 <b>{PHONE}</b> 으로 문자 보내주시거나 바로 전화 주세요.</>}
+                                </p>
+                                <pre>{done.text}</pre>
+                                <div className="done-actions">
+                                    <button className="btn btn-ghost" onClick={() => navigator.clipboard?.writeText(done.text)}><Copy size={16} /> 복사</button>
+                                    <a className="btn btn-gold" href={`tel:${PHONE_RAW}`}><Phone size={16} /> 전화하기</a>
+                                    <button className="btn btn-ghost" onClick={() => { setDone(null); setF(empty); }}>새로 작성</button>
+                                </div>
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </Reveal>
             </div>
         </section>
     );

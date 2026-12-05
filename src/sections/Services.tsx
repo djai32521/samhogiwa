@@ -1,82 +1,86 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Home, Droplets, Hammer, ShieldCheck, ChevronRight } from 'lucide-react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+import { services, thumb } from '../data';
+import { Reveal, SplitReveal } from '../components/motion';
+import { scrollToId, useMediaQuery } from '../hooks/useMediaQuery';
 
-const services = [
-    {
-        icon: <Home size={32} />,
-        title: "한식 기와 시공",
-        desc: "전통 한옥의 미를 현대적으로 재해석한 기와 시공",
-        image: "0b45e7a50421edc4772dea1f17ccfccd142328.jpg"
-    },
-    {
-        icon: <Droplets size={32} />,
-        title: "지붕 누수/방수",
-        desc: "첨단 진단기를 활용한 완벽한 원인 파악 및 방수",
-        image: "50235beb04a3cb8afa234df098bb7274143929.jpg"
-    },
-    {
-        icon: <Hammer size={32} />,
-        title: "지붕 개량/보수",
-        desc: "칼라강판, 특수 자재를 이용한 현대식 지붕 보수",
-        image: "60c1fe6bc29fa55c7604807b7ab0cfdd142214.jpg"
-    },
-    {
-        icon: <ShieldCheck size={32} />,
-        title: "철거 및 원상복구",
-        desc: "전문 인력을 통한 안전한 지붕 철거 및 구조물 정리",
-        image: "119c21c9af79e4215cf176c612d9577e142004.jpg"
-    }
-];
+type Svc = typeof services[number];
+
+const Card: React.FC<{ s: Svc; i: number }> = ({ s, i }) => (
+    <motion.article className="svc-card" whileHover="hover" initial="rest" animate="rest">
+        <div className="svc-img">
+            <motion.img src={thumb(s.image)} alt={s.title} loading="lazy" variants={{ rest: { scale: 1.05 }, hover: { scale: 1.15 } }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} />
+            <span className="svc-no">{s.no}</span>
+        </div>
+        <div className="svc-body">
+            <small>{s.en}</small>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <ul className="tags">{s.tags.map((t) => <li key={t}>#{t}</li>)}</ul>
+            <button className="svc-more" onClick={() => scrollToId('contact')} aria-label={`${s.title} 견적 문의`}>
+                견적 문의
+                <motion.span variants={{ rest: { rotate: 0 }, hover: { rotate: 45 } }}><ArrowUpRight size={18} /></motion.span>
+            </button>
+        </div>
+        <motion.span className="svc-line" variants={{ rest: { scaleX: 0 }, hover: { scaleX: 1 } }} transition={{ duration: 0.5 }} />
+        <span className="sr-only">{i + 1}번째 사업</span>
+    </motion.article>
+);
+
+const Intro = () => (
+    <div className="svc-intro">
+        <Reveal><span className="eyebrow"><i /> BUSINESS</span></Reveal>
+        <h2 className="h2"><SplitReveal text="지붕의 처음부터" inView /><br /><SplitReveal text="끝까지" inView delay={0.2} className="clay" /></h2>
+        <Reveal delay={0.2}><p className="lead">신축 기와 시공부터 누수 보수, 철거·원상복구까지. 지붕에 관한 모든 공사를 한 곳에서 책임집니다.</p></Reveal>
+    </div>
+);
+
+/** 데스크톱: 세로 스크롤이 가로 이동으로 바뀌는 고정 섹션 */
+const Horizontal: React.FC = () => {
+    const wrap = useRef<HTMLElement>(null);
+    const track = useRef<HTMLDivElement>(null);
+    const [dist, setDist] = useState(0);
+    useLayoutEffect(() => {
+        const calc = () => track.current && setDist(track.current.scrollWidth - window.innerWidth);
+        calc();
+        window.addEventListener('resize', calc);
+        return () => window.removeEventListener('resize', calc);
+    }, []);
+    const { scrollYProgress } = useScroll({ target: wrap, offset: ['start start', 'end end'] });
+    const x = useSpring(useTransform(scrollYProgress, [0, 1], [0, -dist]), { stiffness: 120, damping: 30, mass: 0.4 });
+    const bar = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+    return (
+        <section id="services" ref={wrap} className="svc-h" style={{ height: `calc(100vh + ${dist}px)` }}>
+            <div className="svc-sticky">
+                <motion.div ref={track} className="svc-track" style={{ x }}>
+                    <Intro />
+                    {services.map((s, i) => <Card key={s.no} s={s} i={i} />)}
+                    <div className="svc-end">
+                        <p>원하시는 공사가<br />목록에 없나요?</p>
+                        <button className="btn btn-dark" onClick={() => scrollToId('contact')}>편하게 물어보세요 <ArrowUpRight size={18} /></button>
+                    </div>
+                </motion.div>
+                <div className="container svc-progress">
+                    <span>01</span>
+                    <div><motion.i style={{ scaleX: bar }} /></div>
+                    <span>0{services.length}</span>
+                </div>
+            </div>
+        </section>
+    );
+};
 
 const Services: React.FC = () => {
+    const desktop = useMediaQuery('(min-width: 1024px)');
+    if (desktop) return <Horizontal />;
     return (
-        <section id="services" className="bg-[#fcfaf8]">
-            <div className="container px-4">
-                <div className="section-title">
-                    <span className="text-[#c4a484] font-bold">BUSINESS GUIDE</span>
-                    <h2 className="block mt-2">주요 사업 안내</h2>
-                    <p>전문적인 기술력으로 최상의 지붕 환경을 선사합니다.</p>
-                </div>
-
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    {services.map((service, idx) => (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1 }}
-                            viewport={{ once: true }}
-                            className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-gray-100"
-                        >
-                            <div className="h-48 overflow-hidden relative">
-                                <img
-                                    src={`/gallery_images/${service.image}`}
-                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                    alt={service.title}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-[#4a3427]/80 to-transparent"></div>
-                                <div className="absolute bottom-4 left-4 text-white p-3 bg-[#c4a484] rounded-2xl">
-                                    {service.icon}
-                                </div>
-                            </div>
-                            <div className="p-8">
-                                <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-                                <p className="text-gray-500 mb-6">{service.desc}</p>
-                                <button className="text-[#4a3427] font-bold flex items-center gap-1 group-hover:gap-3 transition-all">
-                                    자세히 보기 <ChevronRight size={16} />
-                                </button>
-                            </div>
-                        </motion.div>
-                    ))}
-                </div>
-
-                <div className="mt-20">
-                    <img
-                        src="/gallery_images/ff4a0f68766f78e2ca8e79d0992d5ac0141737.png"
-                        className="w-full rounded-3xl shadow-lg"
-                        alt="Business Info Detail"
-                    />
+        <section id="services" className="section svc-v">
+            <div className="container">
+                <Intro />
+                <div className="svc-grid">
+                    {services.map((s, i) => <Reveal key={s.no} delay={(i % 2) * 0.1}><Card s={s} i={i} /></Reveal>)}
                 </div>
             </div>
         </section>
