@@ -2,12 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Category, categoryLabel, photos, thumb } from '../data';
+import { categories, Category, categoryLabel, photos, thumb } from '../data';
 import { Reveal, SplitReveal } from '../components/motion';
 import Lightbox from '../components/Lightbox';
 
 type Filter = Category | 'all';
-const filters: Filter[] = ['all', 'done', 'work', 'aerial'];
+const filters: Filter[] = ['all', ...categories];
 
 const Gallery: React.FC<{ limit?: number; page?: boolean }> = ({ limit, page }) => {
     const [filter, setFilter] = useState<Filter>('all');

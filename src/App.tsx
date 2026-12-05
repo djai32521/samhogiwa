@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import Home from './pages/Home';
 import FullGalleryPage from './pages/FullGalleryPage';
+import BlogList from './pages/BlogList';
+import BlogPost from './pages/BlogPost';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Loader from './components/Loader';
@@ -16,6 +18,8 @@ const Pages: React.FC = () => {
                 <Routes location={location}>
                     <Route path="/" element={<Home />} />
                     <Route path="/gallery" element={<FullGalleryPage />} />
+                    <Route path="/blog" element={<BlogList />} />
+                    <Route path="/blog/:slug" element={<BlogPost />} />
                     <Route path="*" element={<Home />} />
                 </Routes>
             </motion.div>

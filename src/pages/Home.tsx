@@ -8,6 +8,7 @@ import Process from '../sections/Process';
 import Strengths from '../sections/Strengths';
 import Gallery from '../sections/Gallery';
 import Faq from '../sections/Faq';
+import BlogPreview from '../sections/BlogPreview';
 import Contact from '../sections/Contact';
 
 const Home: React.FC = () => {
@@ -26,6 +27,7 @@ const Home: React.FC = () => {
             <Process />
             <Strengths />
             <Gallery limit={12} />
+            <BlogPreview />
             <Faq />
             <Contact />
         </main>

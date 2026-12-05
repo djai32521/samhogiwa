@@ -38,7 +38,8 @@ const Navbar: React.FC = () => {
 
     const go = (id: string) => {
         setOpen(false);
-        if (onHome) scrollToId(id);
+        if (id === 'blog') navigate('/blog');
+        else if (onHome) scrollToId(id);
         else navigate(`/#${id}`);
     };
 
@@ -55,9 +56,9 @@ const Navbar: React.FC = () => {
                     </Link>
                     <nav className="nav-links" aria-label="주요 메뉴">
                         {navItems.map((n) => (
-                            <button key={n.id} onClick={() => go(n.id)} className={active === n.id ? 'active' : ''}>
+                            <button key={n.id} onClick={() => go(n.id)} className={active === n.id || (n.id === 'blog' && pathname.startsWith('/blog')) ? 'active' : ''}>
                                 {n.name}
-                                {active === n.id && <motion.span layoutId="nav-dot" className="nav-dot" />}
+                                {(active === n.id || (n.id === 'blog' && pathname.startsWith('/blog'))) && <motion.span layoutId="nav-dot" className="nav-dot" />}
                             </button>
                         ))}
                     </nav>

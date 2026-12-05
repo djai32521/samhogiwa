@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { AnimatePresence, motion, PanInfo } from 'framer-motion';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { categoryLabel, full, Photo, thumb } from '../data';
 
 interface Props { list: Photo[]; index: number | null; setIndex: (i: number | null) => void }
@@ -40,7 +41,8 @@ const Lightbox: React.FC<Props> = ({ list, index, setIndex }) => {
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                     onClick={(e) => e.target === e.currentTarget && setIndex(null)}>
                     <div className="lb-top">
-                        <span>{categoryLabel[list[index].cat]} <b>{String(index + 1).padStart(2, '0')}</b> / {String(list.length).padStart(2, '0')}</span>
+                        <Link className="lb-post" to={`/blog/${list[index].cat}`} onClick={() => setIndex(null)}>시공일지 보기 →</Link>
+                        <span className="lb-count">{categoryLabel[list[index].cat]} <b>{String(index + 1).padStart(2, '0')}</b> / {String(list.length).padStart(2, '0')}</span>
                         <button onClick={() => setIndex(null)} aria-label="닫기"><X size={26} /></button>
                     </div>
                     <div className="lb-stage" onClick={(e) => e.target === e.currentTarget && setIndex(null)}>

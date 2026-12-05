@@ -1,32 +1,22 @@
 export const PHONE = '010-5276-3628';
 export const PHONE_RAW = '01052763628';
 
-export type Category = 'done' | 'work' | 'aerial';
+import { posts } from './posts';
+
+export type Category = string; // 시공일지(post) slug
 export interface Photo { id: string; cat: Category; title: string }
 
-export const categoryLabel: Record<Category | 'all', string> = {
+export const categoryLabel: Record<string, string> = {
     all: '전체',
-    done: '완공 · 전경',
-    work: '시공 과정',
-    aerial: '항공 촬영',
+    ...Object.fromEntries(posts.map((p) => [p.slug, p.short])),
 };
+export const categories = posts.map((p) => p.slug);
 
-const done = ['f48167271341', 'd6c9204eb41d', '204f2d47ef2a', '7f787e58b47e', 'c1368e05c413', '5f738497fae3', 'da5ababcf0f7', 'f2dff2fcda18', '50235beb04a3', '56f13419d520'];
-const work = ['93f6116f1a45', 'a4e27b0f25f8', '0b51906486c3', '3436eee0cdfc', '48574326939f', 'bcd7d7099507', '60c1fe6bc29f', '8f32acdcd124', 'a7292601e701', '2970b7f958fc', 'eb2520273081', '5f8318def5da', 'be8dc282313e', '121d21eca7eb', '0809dde13465', '0b45e7a50421', '15f408293e19', 'd302ec5dee97', 'b9b43c9bfa90'];
-const aerial = ['0978126db066', '186109e04890', '71ea7786b87d', 'a58425521a25', 'fd05adc70232', '119c21c9af79', '9933a0b7d72c', 'b44465352830', 'b0e458e50bf1'];
-
-const titles: Record<Category, string> = { done: '완공 전경', work: '기와 시공 현장', aerial: '드론 항공 촬영' };
-
-const interleave = (...lists: string[][]) => {
-    const out: string[] = [];
-    const max = Math.max(...lists.map((l) => l.length));
-    for (let i = 0; i < max; i++) lists.forEach((l) => l[i] && out.push(l[i]));
-    return out;
-};
-
-const catOf = (id: string): Category => (done.includes(id) ? 'done' : work.includes(id) ? 'work' : 'aerial');
-
-export const photos: Photo[] = interleave(done, work, aerial).map((id) => ({ id, cat: catOf(id), title: titles[catOf(id)] }));
+// 시공일지 글에 쓰인 사진을 현장별로 묶어 갤러리로 사용 (현장끼리 번갈아 배치)
+const byPost = posts.map((p) => p.sections.flatMap((s) => s.images).map((id) => ({ id, cat: p.slug, title: p.short })));
+export const photos: Photo[] = [];
+for (let i = 0; i < Math.max(...byPost.map((l) => l.length)); i++) byPost.forEach((l) => l[i] && photos.push(l[i]));
+export const postOfPhoto = (id: string) => posts.find((p) => p.sections.some((s) => s.images.includes(id)));
 
 export const thumb = (id: string) => `/img/thumb/${id}.webp`;
 export const full = (id: string) => `/img/full/${id}.webp`;
@@ -43,7 +33,8 @@ export const navItems = [
     { name: '사업안내', id: 'services' },
     { name: '시공절차', id: 'process' },
     { name: '시공갤러리', id: 'gallery' },
-    { name: '자주 묻는 질문', id: 'faq' },
+    { name: '시공일지', id: 'blog' },
+    { name: 'FAQ', id: 'faq' },
     { name: '견적문의', id: 'contact' },
 ];
 

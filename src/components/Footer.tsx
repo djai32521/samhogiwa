@@ -11,7 +11,7 @@ const Footer: React.FC = () => {
     const x = useTransform(scrollYProgress, [0, 1], ['20%', '-5%']);
     const { pathname } = useLocation();
     const navigate = useNavigate();
-    const go = (id: string) => (pathname === '/' ? scrollToId(id) : navigate(`/#${id}`));
+    const go = (id: string) => (id === 'blog' ? navigate('/blog') : pathname === '/' ? scrollToId(id) : navigate(`/#${id}`));
 
     return (
         <footer ref={ref} className="footer">
