@@ -130,8 +130,8 @@ section[id] { scroll-margin-top: 70px; }
 
 .logo { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); }
 .logo-light { color: var(--paper); }
-.logo-mark { width: 42px; height: 42px; transition: transform .8s var(--ease); }
-.logo:hover .logo-mark { transform: rotate(180deg); }
+.logo-mark { width: 44px; height: 44px; object-fit: contain; transition: transform .5s var(--ease); }
+.logo:hover .logo-mark { transform: scale(1.08); }
 .logo-text { display: flex; flex-direction: column; line-height: 1.15; }
 .logo-text strong { font-family: var(--serif); font-size: 1.3rem; font-weight: 900; letter-spacing: .02em; }
 .logo-text small { font-size: .6rem; letter-spacing: .32em; opacity: .7; }
