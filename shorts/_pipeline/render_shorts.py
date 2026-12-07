@@ -626,7 +626,7 @@ def save_cover_thumbnail(ep: dict, brand: dict, thumb_im: Image.Image, out_path:
 
     # Bottom bold tagline strip
     d.rounded_rectangle((170, 1300, W - 170, 1384), radius=42, fill=(*DAN, 245), outline=(*GOLD, 195), width=2)
-    bt = "40년 장인 한식기와 시공 기록"
+    bt = "기와 한길 장인 한식기와 시공 기록"
     btw = int(d.textlength(bt, font=FONTS["sans_bold_32"]))
     d.text(((W - btw) // 2, 1323), bt, font=FONTS["sans_bold_32"], fill=(*PAPER, 255))
 
