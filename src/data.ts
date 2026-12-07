@@ -50,7 +50,7 @@ export const services = [
 ];
 
 export const stats: { value?: number; suffix?: string; text?: string; label: string }[] = [
-    { value: 40, suffix: '년+', label: '기와 외길 경력' },
+    { value: 100, suffix: '%', label: '장인 직접 시공' },
     { value: 24, suffix: '시간', label: '연중무휴 상담' },
     { value: photos.length, suffix: '+', label: '공개 시공 사진' },
     { text: '전국', label: '어디든 출장 시공' },
@@ -65,7 +65,7 @@ export const processSteps = [
 ];
 
 export const strengths = [
-    { title: '40년 장인의 손', desc: '한 장 한 장 손으로 맞추는 전통 기와 시공 노하우.' },
+    { title: '장인의 손끝', desc: '한 장 한 장 손으로 맞추는 전통 기와 시공 노하우.' },
     { title: '전국 어디든', desc: '수도권부터 지방 사찰·한옥마을까지 직접 찾아갑니다.' },
     { title: '책임 시공', desc: '상담부터 준공까지 처음 약속 그대로 책임지고 시공합니다.' },
     { title: '꼼꼼한 사후관리', desc: '준공 후 누수·파손 문제에도 신속하게 대응합니다.' },

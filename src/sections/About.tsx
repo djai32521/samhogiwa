@@ -27,16 +27,16 @@ const About: React.FC = () => {
                     <motion.div className="about-badge" style={{ rotate }} aria-hidden>
                         <svg viewBox="0 0 120 120">
                             <defs><path id="circ" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" /></defs>
-                            <text><textPath href="#circ">SAMHO ROOF TILE · SINCE 40 YEARS · </textPath></text>
+                            <text><textPath href="#circ">SAMHO ROOF TILE · TRUE CRAFTSMAN · </textPath></text>
                         </svg>
-                        <span>40</span>
+                        <span>匠</span>
                     </motion.div>
                 </div>
 
                 <div className="about-copy">
                     <Reveal><span className="eyebrow"><i /> ABOUT SAMHO</span></Reveal>
                     <h2 className="h2"><SplitReveal text="장인의 혼을" inView /><br /><SplitReveal text="지붕에 담습니다" inView delay={0.25} className="clay" /></h2>
-                    <ScrollWords text="40년의 세월, 수천 번의 망치질. 삼호건축기와는 한식기와·청기와·오지기와 등 각종 전통기와 시공을 전문으로, 축적된 노하우와 풍부한 현장 경험을 바탕으로 전국 어디든 달려갑니다. 비가 새는 지붕, 낡은 지붕의 불안감을 정직한 자재와 숙련된 손으로 해결해 드립니다." />
+                    <ScrollWords text="수천 번의 망치질, 한 장 한 장에 담은 정성. 삼호건축기와는 한식기와·청기와·오지기와 등 각종 전통기와 시공을 전문으로, 축적된 노하우와 풍부한 현장 경험을 바탕으로 전국 어디든 달려갑니다. 비가 새는 지붕, 낡은 지붕의 불안감을 정직한 자재와 숙련된 손으로 해결해 드립니다." />
                     <Reveal delay={0.1}><p className="about-sign">삼호건축기와 대표 <strong>이병집</strong> 외 임직원 일동</p></Reveal>
                 </div>
             </div>

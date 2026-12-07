@@ -18,7 +18,7 @@ const Footer: React.FC = () => {
             <div className="container footer-grid">
                 <div>
                     <Logo light />
-                    <p className="footer-desc">전통의 미와 현대의 기술을 접목하여 가장 안전하고 아름다운 지붕을 만듭니다. 40년 한길만 걸어온 장인의 고집으로 고객님의 신뢰에 보답하겠습니다.</p>
+                    <p className="footer-desc">전통의 미와 현대의 기술을 접목하여 가장 안전하고 아름다운 지붕을 만듭니다. 오직 기와 한길만 걸어온 장인의 고집으로 고객님의 신뢰에 보답하겠습니다.</p>
                 </div>
                 <div>
                     <h4>바로가기</h4>

@@ -66,7 +66,7 @@ const Hero: React.FC = () => {
 
             <motion.div className="container hero-content" style={{ y: contentY, opacity: contentOpacity }}>
                 <motion.span className="eyebrow eyebrow-light" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay, duration: 0.8 }}>
-                    <i /> 40년 기와 외길 · 전국 시공
+                    <i /> 기와 한길 장인 · 전국 시공
                 </motion.span>
                 <h1 className="hero-title">
                     <span className="line"><SplitReveal text="한 장의 기와에" delay={delay + 0.1} /></span>
